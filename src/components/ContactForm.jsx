@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Send, CheckCircle2, Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { supabase } from '../lib/supabase';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
-    city: 'Kota',
+    city: '',
     bill: '',
     area: '',
     systemSize: '',
@@ -40,26 +41,48 @@ export default function ContactForm() {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+  setIsSubmitting(true);
 
-    // Simulate API call for premium UI experience
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        city: 'Kota',
-        bill: '',
-        area: '',
-        systemSize: '',
-        message: ''
-      });
-    }, 1800);
-  };
+  const { error } = await supabase
+    .from("contacts")
+    .insert([
+      {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        city: formData.city,
+        bill: formData.bill ? Number(formData.bill) : null,
+        area: formData.area ? Number(formData.area) : null,
+        system_size: formData.systemSize
+          ? Number(formData.systemSize)
+          : null,
+        message: formData.message,
+      },
+    ]);
+
+  setIsSubmitting(false);
+
+  if (error) {
+    console.error(error);
+    alert("Something went wrong. Please try again.");
+    return;
+  }
+
+  setSubmitted(true);
+
+  setFormData({
+    name: "",
+    email: "",
+    phone: "",
+    city: "",
+    bill: "",
+    area: "",
+    systemSize: "",
+    message: "",
+  });
+};
 
   return (
     <div className="contact-section-container" style={{ position: 'relative' }}>
