@@ -83,6 +83,7 @@ export default function SolarCalculator() {
     <div className="calculator-container glass" style={{
       padding: '40px',
       marginTop: '30px',
+      overflow: 'hidden',
       boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4)',
     }}>
       <div className="calc-grid">
