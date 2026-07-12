@@ -99,7 +99,7 @@ export default function SolarCalculator() {
 
           {/* Bill Input */}
           <div className="input-group-slider" style={{ marginBottom: '35px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
               <label htmlFor="bill-range" style={{ margin: 0 }}>Monthly Electricity Bill</label>
               <span style={{ color: 'var(--color-accent-green)', fontWeight: '700', fontSize: '1.1rem' }}>
                 ₹{bill.toLocaleString('en-IN')}
@@ -128,7 +128,7 @@ export default function SolarCalculator() {
 
           {/* Area Input */}
           <div className="input-group-slider" style={{ marginBottom: '35px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
               <label htmlFor="area-range" style={{ margin: 0 }}>Available Roof Area</label>
               <span style={{ color: 'var(--color-accent-teal)', fontWeight: '700', fontSize: '1.1rem' }}>
                 {area} Sq. Ft.
@@ -157,7 +157,7 @@ export default function SolarCalculator() {
 
           {/* Rate Input */}
           <div className="input-group-slider" style={{ marginBottom: '25px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '12px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
               <label htmlFor="rate-range" style={{ margin: 0 }}>Average Electricity Tariff</label>
               <span style={{ color: 'var(--color-accent-gold)', fontWeight: '700', fontSize: '1.1rem' }}>
                 ₹{rate} / Unit
@@ -314,6 +314,16 @@ export default function SolarCalculator() {
           grid-template-columns: 1.1fr 0.9fr;
           gap: 40px;
         }
+        .calc-inputs, .calc-outputs {
+          min-width: 0;
+          width: 100%;
+        }
+        input[type="range"] {
+          padding: 0 !important;
+          background: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
+        }
         @media (max-width: 992px) {
           .calc-grid {
             grid-template-columns: 1fr;
@@ -321,6 +331,11 @@ export default function SolarCalculator() {
           }
           .calculator-container {
             padding: 24px !important;
+          }
+        }
+        @media (max-width: 576px) {
+          .calculator-container {
+            padding: 16px !important;
           }
         }
       `}</style>

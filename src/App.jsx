@@ -85,7 +85,7 @@ export default function App() {
           </nav>
 
           <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <a href="#calculator" className="btn btn-primary btn-glow" style={{ padding: '10px 20px', fontSize: '0.9rem' }}>
+            <a href="#calculator" className="btn btn-primary btn-glow header-calc-btn" style={{ padding: '10px 20px', fontSize: '0.9rem' }}>
               Calculate Savings
             </a>
             
@@ -818,6 +818,9 @@ export default function App() {
         }
 
         @media (max-width: 992px) {
+          .header-calc-btn {
+            display: none !important;
+          }
           .hero-grid, .why-grid, .footer-grid {
             grid-template-columns: 1fr !important;
             gap: 40px;
