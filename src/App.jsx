@@ -159,7 +159,7 @@ export default function App() {
           <div className="hero-grid">
             {/* Left Copy */}
             <div className="hero-text-block animate-fade-in" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-              <span className="section-tag">☀️ The Premier Solar Installer in Punjab</span>
+              <span className="section-tag">☀️ The Premier Solar Installer in punjab</span>
               <h1 style={{ fontSize: '3.6rem', lineHeight: '1.15', marginBottom: '24px' }}>
                 Go Solar. <br />
                 <span className="gradient-text-solar">Save Up To 90%</span> <br />

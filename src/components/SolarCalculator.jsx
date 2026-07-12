@@ -20,10 +20,10 @@ export default function SolarCalculator() {
     // 1 kW solar system produces ~4 units (kWh) per day. So 120 units per month.
     const monthlyUnits = bill / rate;
     const requiredSizeBasedOnBill = monthlyUnits / 120; // kW
-    
+
     // 1 kW solar system needs ~90-100 sq ft of space
     const maxSystemSizeByArea = area / 90; // kW
-    
+
     // Final recommended system size (rounded to 1 decimal place)
     let systemSize = Math.min(requiredSizeBasedOnBill, maxSystemSizeByArea);
     systemSize = Math.max(1, Math.round(systemSize * 10) / 10); // Minimum 1 kW
@@ -39,7 +39,7 @@ export default function SolarCalculator() {
     let ratePerkW = 65000;
     if (systemSize > 10) ratePerkW = 50000;
     else if (systemSize > 3) ratePerkW = 55000;
-    
+
     const systemCost = Math.round(systemSize * ratePerkW);
 
     // Payback period in years
@@ -71,7 +71,7 @@ export default function SolarCalculator() {
       }
     });
     window.dispatchEvent(event);
-    
+
     // Smooth scroll to contact section
     const contactSection = document.getElementById('contact');
     if (contactSection) {
@@ -83,7 +83,7 @@ export default function SolarCalculator() {
     <div className="calculator-container glass" style={{
       padding: '40px',
       marginTop: '30px',
-      overflow: 'hidden',
+
       boxShadow: '0 20px 40px rgba(0, 0, 0, 0.4)',
     }}>
       <div className="calc-grid">
@@ -293,9 +293,9 @@ export default function SolarCalculator() {
             </div>
           </div>
 
-          <button 
+          <button
             onClick={handleApplyToForm}
-            className="btn btn-primary btn-glow" 
+            className="btn btn-primary btn-glow"
             style={{ width: '100%', padding: '16px' }}
           >
             Get Custom Quote for {results.systemSize} kW
